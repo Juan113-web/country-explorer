@@ -1,0 +1,139 @@
+/* ============ Variables de color (modo claro y oscuro) ============ */
+:root {
+  --fondo: #f3f6f2;
+  --tarjeta: #ffffff;
+  --texto: #13261b;
+  --suave: #5b6e62;
+  --borde: #d9e2db;
+  --verde: #1f7a4c;
+  --verde-claro: #e6f2ea;
+  --oro: #f2b33d;
+  --error: #b3261e;
+  --sombra: 0 12px 32px rgba(19, 38, 27, 0.10);
+}
+[data-tema="oscuro"] {
+  --fondo: #0e1712;
+  --tarjeta: #16231b;
+  --texto: #e6efe8;
+  --suave: #9db0a4;
+  --borde: #2a3a30;
+  --verde: #4fc58a;
+  --verde-claro: #1c3124;
+  --error: #ff8a80;
+  --sombra: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, Roboto, Arial, sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+  line-height: 1.5;
+  transition: background .2s, color .2s;
+}
+a { color: var(--verde); }
+.contenedor { max-width: 1040px; margin: 0 auto; padding: 0 1.25rem; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* ============ Encabezado con buscador ============ */
+.hero {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(242, 179, 61, .35) 0%, transparent 35%),
+    linear-gradient(135deg, #0f3b26, #1f7a4c);
+  color: #fff;
+  padding-bottom: 4.5rem;
+}
+.hero-top { display: flex; justify-content: space-between; align-items: center; padding-top: 1.1rem; }
+.marca { font-weight: 800; font-size: 1.15rem; }
+.btn-tema {
+  background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .3);
+  color: #fff; width: 42px; height: 42px; border-radius: 50%; font-size: 1.1rem; cursor: pointer;
+}
+.hero-texto { padding-top: 2.5rem; }
+.hero-texto > * { max-width: 700px; }
+.hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.05; margin: 0 0 .7rem; letter-spacing: -.02em; }
+.hero h1 span { color: var(--oro); }
+.hero p { color: #cfe5d7; font-size: 1.1rem; margin: 0 0 1.6rem; }
+
+.buscador {
+  display: flex; gap: .5rem; background: #fff; padding: .45rem;
+  border-radius: 14px; box-shadow: 0 14px 40px rgba(0, 0, 0, .25);
+}
+.buscador input {
+  flex: 1; min-width: 0; border: 0; font: inherit; font-size: 1.05rem;
+  padding: .7rem .8rem; color: #13261b; background: transparent; outline: none;
+}
+.buscador button {
+  font: inherit; font-weight: 700; border: 0; border-radius: 10px;
+  background: var(--oro); color: #2a1d00; padding: 0 1.4rem; cursor: pointer;
+}
+.buscador button:hover { filter: brightness(1.05); }
+.pista { font-size: .9rem; margin: .55rem .2rem 0 !important; color: #cfe5d7 !important; }
+.pista.bien { color: #b9f3cf !important; }
+
+.recientes { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; margin-top: 1rem; font-size: .9rem; color: #cfe5d7; }
+.recientes button, .filtros button {
+  font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer;
+  border-radius: 99px; padding: .3rem .8rem;
+}
+.recientes button { background: rgba(255, 255, 255, .12); color: #fff; border: 1px solid rgba(255, 255, 255, .25); margin-right: .3rem; }
+.recientes button:hover { background: rgba(255, 255, 255, .22); }
+
+/* ============ Tarjeta del país ============ */
+main { margin-top: -3rem; padding-bottom: 3rem; }
+.ficha {
+  background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 20px;
+  box-shadow: var(--sombra); overflow: hidden; display: grid; grid-template-columns: 300px 1fr;
+  animation: aparecer .35s ease;
+}
+@keyframes aparecer { from { opacity: 0; transform: translateY(10px); } }
+.ficha-bandera { background: var(--verde-claro); display: grid; place-items: center; padding: 1.5rem; }
+.ficha-bandera img { width: 100%; max-width: 240px; border-radius: 10px; box-shadow: 0 8px 24px rgba(0, 0, 0, .18); }
+.ficha-info { padding: 1.6rem 1.8rem; }
+.etiqueta { display: inline-block; background: var(--verde-claro); color: var(--verde); font-weight: 700; font-size: .8rem; padding: .2rem .7rem; border-radius: 99px; }
+.ficha h2 { margin: .4rem 0 1rem; font-size: 2.2rem; letter-spacing: -.02em; }
+.datos { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; margin: 0; }
+.datos div { background: var(--fondo); border-radius: 12px; padding: .7rem .9rem; }
+.datos dt { font-size: .78rem; color: var(--suave); font-weight: 600; }
+.datos dd { margin: .1rem 0 0; font-weight: 700; font-size: 1.02rem; }
+.dato-curioso { margin: 1rem 0 0; padding: .8rem 1rem; border-left: 4px solid var(--oro); background: var(--fondo); border-radius: 0 10px 10px 0; }
+
+.mensaje { background: var(--tarjeta); border: 2px dashed var(--borde); border-radius: 20px; padding: 2rem; text-align: center; color: var(--suave); }
+.mensaje.error { color: var(--error); }
+
+/* ============ Grilla de países ============ */
+.explorar { margin-top: 2.5rem; }
+.explorar-cabecera { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.explorar h2 { margin: 0; font-size: 1.4rem; }
+.filtros { display: flex; gap: .4rem; flex-wrap: wrap; }
+.filtros button { background: var(--tarjeta); color: var(--texto); border: 1px solid var(--borde); }
+.filtros button[aria-pressed="true"] { background: var(--verde); border-color: var(--verde); color: #fff; }
+[data-tema="oscuro"] .filtros button[aria-pressed="true"] { color: #0e1712; }
+
+.grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: .8rem; }
+.mini {
+  font: inherit; color: inherit; text-align: left; cursor: pointer;
+  background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 14px;
+  overflow: hidden; padding: 0; transition: transform .15s, border-color .15s;
+}
+.mini:hover { transform: translateY(-3px); border-color: var(--verde); }
+.mini img { width: 100%; height: 112px; object-fit: cover; display: block; background: var(--verde-claro); }
+.mini span { display: block; padding: .55rem .75rem .1rem; font-weight: 700; }
+.mini small { display: block; padding: 0 .75rem .65rem; color: var(--suave); }
+
+.pie { text-align: center; color: var(--suave); font-size: .88rem; padding: 2rem 1rem; border-top: 1px solid var(--borde); }
+.pie p { margin: .2rem 0; }
+
+/* ============ Responsive ============ */
+@media (max-width: 760px) {
+  .ficha { grid-template-columns: 1fr; }
+  .ficha-bandera img { max-width: 200px; }
+  .datos { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) {
+  .buscador { flex-direction: column; }
+  .buscador button { padding: .7rem; }
+  .ficha h2 { font-size: 1.8rem; }
+}
